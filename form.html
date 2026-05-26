@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+
+<body>
+    <form>
+        <fieldset>
+            <legend>Personal Information</legend>
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" /><br /><br />
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" /><br /><br />
+            <label for="age">Age:</label><br>
+            <input type="number" id="age" name="age" /><br /><br />   
+            <label for="mobile">Mobile:</label><br>
+            <select id="country-code" name="country-code">
+                <option value="+1">+1</option>
+                <option value="+44">+44</option>
+                <option value="+91">+91</option>
+            </select>
+
+            <input type="tel" id="mobile" name="mobile" /><br /><br />  
+            <label for="dob">Date of Birth:</label><br>
+            <input type="date" id="dob" name="dob" /><br /><br />
+            <label for="gender">Gender:</label><br>
+            <select id="gender" name="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>        
+            </select><br /><br />       
+        </fieldset>
+
+        <fieldset>
+            <legend>Additional Information</legend>
+            <label for="address">Address:</label><br>
+            <textarea id="address" name="address" rows="4" cols="50"></textarea><br /><br />
+                <label for="country">Country:</label><br>
+            <select id="country" name="country">
+                <option value="usa">USA</option>
+                <option value="uk">UK</option>
+                <option value="india">India</option>
+            </select><br /><br />
+            <label for="pincode">Pin Code:</label><br>
+            <input type="text" id="pincode" name="pincode" /><br /><br />
+
+        </fieldset>
+
+        <input type="submit" value="Submit" />
+    </form>
+</body>
+
+</html>

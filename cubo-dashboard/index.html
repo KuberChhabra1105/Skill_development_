@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUBO Digital Studio – Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- ① Brand of Designing (col 1, rows 1-2) -->
+  <div class="card card-pink card-brand">
+    <span class="dots">···</span>
+    <h2>Brand of Designing</h2>
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="58" fill="none" stroke="#f8ccd6" stroke-width="12"/>
+        <circle cx="75" cy="75" r="58" fill="none" stroke="#f06080" stroke-width="12"
+          stroke-dasharray="363.8" stroke-dashoffset="91"
+          stroke-linecap="round" transform="rotate(-90 75 75)"/>
+      </svg>
+    </div>
+    <div class="ring-label">
+      <div class="pct">75%</div>
+      <div class="sub">Progress</div>
+    </div>
+    <div>
+      <div class="stat-big">2.5K</div>
+      <div class="stat-desc">263 contributions in<br>the last year</div>
+    </div>
+    <div class="view-btn">View report &nbsp;›</div>
+  </div>
+
+  <!-- ② Project Views (col 2, row 1) -->
+  <div class="card card-views">
+    <div class="big-num">
+      4.875
+      <div class="heart-badge">❤️</div>
+    </div>
+    <div class="label">Project Views last year</div>
+    <div class="badge-green">
+      <span class="up-arrow">↗</span> +15% vs last year
+    </div>
+  </div>
+
+  <!-- ③ New Users (col 3, row 1) -->
+  <div class="card card-users">
+    <div>
+      <div class="label">New Users</div>
+      <div class="big-num">57K</div>
+    </div>
+    <div class="users-bottom">
+      <div>
+        <div class="badge-up"><span>↗</span> +10%</div>
+        <div class="vs-text">vs last month</div>
+      </div>
+      <div class="icon-circle">👥</div>
+    </div>
+  </div>
+
+  <!-- ④ Team (col 4, row 1) -->
+  <div class="card card-team">
+    <h3>Team of passionate designers and developers</h3>
+    <div class="avatars">
+      <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Team member">
+      <img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Team member">
+      <img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Team member">
+      <img class="avatar" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=80&h=80&fit=crop&crop=face" alt="Team member">
+      <div class="avatar-more">+2</div>
+    </div>
+  </div>
+
+  <!-- ⑤ Hero banner (cols 2-3, rows 2-3) -->
+  <div class="card-hero">
+    <img class="hero-img"
+         src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&h=520&fit=crop&crop=top"
+         alt="Woman smiling on phone">
+
+    <!-- Project Growth float -->
+    <div class="hero-float float-growth">
+      <div class="title">Project Growth <span style="float:right;color:var(--gray);cursor:pointer">···</span></div>
+      <svg class="sparkline" viewBox="0 0 160 50">
+        <polyline points="0,45 30,38 60,28 90,20 120,10 160,4"
+          fill="none" stroke="#f06080" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="160" cy="4" r="5" fill="#f06080"/>
+      </svg>
+    </div>
+
+    <!-- Total Plays float -->
+    <div class="hero-float float-plays">
+      <div class="play-btn">▶</div>
+      <div>
+        <div class="num">26.807</div>
+        <div class="sub">Total Plays</div>
+      </div>
+    </div>
+
+    <!-- Engagement float -->
+    <div class="hero-float float-engage">
+      <div class="heart">❤</div>
+      <div class="pct">19,46%</div>
+      <div class="label">Engagement Rate</div>
+      <div class="up">↗ +102,48%</div>
+    </div>
+
+    <!-- Conversion Age float -->
+    <div class="hero-float float-conv">
+      <div class="title">
+        <span>Conversion Age</span>
+        <span style="color:var(--gray);cursor:pointer">···</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-col">
+          <div class="bar" style="height:32px;background:#f8ccd6;"></div>
+          <span class="bar-lbl">18-24</span>
+        </div>
+        <div class="bar-col">
+          <div class="bar" style="height:44px;background:#f06080;"></div>
+          <span class="bar-lbl">25-34</span>
+        </div>
+        <div class="bar-col">
+          <div class="bar" style="height:50px;background:#f8c96a;"></div>
+          <span class="bar-lbl">35-44</span>
+        </div>
+        <div class="bar-col">
+          <div class="bar" style="height:36px;background:#fde8ee;border:1.5px solid #f06080;"></div>
+          <span class="bar-lbl">45+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ Smart Digital Agency (col 1, row 3) -->
+  <div class="card-dark card-agency">
+    <div class="arrow-btn">↗</div>
+    <h2>Smart Digital Agency For Your <span>Business</span></h2>
+    <div class="agency-imgs">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=180&fit=crop&crop=top" alt="Designer">
+      <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=200&h=180&fit=crop&crop=top" alt="Developer">
+    </div>
+    <div class="agency-avatars">
+      <img class="sm-av" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face" alt="">
+      <img class="sm-av" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face" alt="">
+      <img class="sm-av" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop&crop=face" alt="">
+      <div class="plus-btn">+</div>
+    </div>
+  </div>
+
+  <!-- ⑦ Daily New Clients (col 4, row 2) -->
+  <div class="card card-clients">
+    <div class="label"><strong>Daily New clients</strong></div>
+    <div class="big-num">54</div>
+    <div class="clients-bottom">
+      <div>
+        <div class="badge-up">↗ +40%</div>
+        <div class="vs-text">vs yesterday</div>
+      </div>
+      <div class="icon-circle" style="font-size:18px;">👤+</div>
+    </div>
+  </div>
+
+  <!-- ⑧ Font (col 2, row 4) -->
+  <div class="card card-font">
+    <div class="font-aa">Aa</div>
+    <h3>Font</h3>
+    <div class="font-name">Sk‑ Modernist</div>
+    <div class="swatches">
+      <div class="swatch" style="background:#1a1a1a;"></div>
+      <div class="swatch" style="background:#9ca3af;"></div>
+      <div class="swatch" style="background:#f06080;"></div>
+      <div class="swatch" style="background:#fde8ee;"></div>
+    </div>
+    <div class="view-btn">View all fonts &nbsp;›</div>
+  </div>
+
+  <!-- ⑨ We Build Future (col 3, row 4) -->
+  <div class="card card-future">
+    <div>
+      <h2>We Build Future of Design Industry</h2>
+      <div class="sub">Crafting Meaningful UX/UI Design</div>
+      <div class="explore-btn">Explore more &nbsp;›</div>
+    </div>
+    <!-- decorative blob placeholder -->
+    <svg class="blob-img" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#1a1a1a">
+        <ellipse cx="60" cy="60" rx="30" ry="48" transform="rotate(0 60 60)"/>
+        <ellipse cx="60" cy="60" rx="30" ry="48" transform="rotate(45 60 60)"/>
+        <ellipse cx="60" cy="60" rx="30" ry="48" transform="rotate(90 60 60)"/>
+        <ellipse cx="60" cy="60" rx="30" ry="48" transform="rotate(135 60 60)"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ⑩ CUBO (col 4, rows 3-4) -->
+  <div class="card card-cubo">
+    <svg class="cubo-logo" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="22" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+      <circle cx="50" cy="30" r="22" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+      <circle cx="40" cy="48" r="22" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+    </svg>
+    <h2>CUBO</h2>
+    <div class="sub">Digital Studio</div>
+    <div class="discover-btn">Discover more &nbsp;›</div>
+  </div>
+
+</div>
+</body>
+</html>
