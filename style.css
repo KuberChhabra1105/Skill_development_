@@ -1,0 +1,289 @@
+/* ============================================================
+   TO-DO LIST — brutalist stationery register
+   Direction: thick black rules, zero radius, zero shadow,
+   one display face + one mono face, strict fixed-height grid.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    --paper: #EFE6D8;
+    --ink: #121110;
+    --ink-soft: #6B6558;
+    --cream-text: #FAF6EE;
+    --red: #D64545;
+    --line: #121110;
+
+    --row-h: 60px;
+    --rule: 3px;
+    --rule-thin: 2px;
+
+    --font-display: 'Archivo Black', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 6px;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #DCD0BA;
+    font-family: var(--font-mono);
+    color: var(--ink);
+    border: 6px dashed #261401;
+
+    display: block;              /* never flex direct body children */
+    padding: 48px 20px;
+}
+
+/* ---- sheet: the single centered block everything lives in ---- */
+
+.sheet {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: var(--rule) solid var(--ink);
+}
+
+/* ---- masthead ---- */
+
+.masthead {
+    background: var(--ink);
+    color: var(--cream-text);
+    padding: 26px 28px 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.masthead h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 5.2vw, 2.5rem);
+    line-height: 0.98;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.masthead__meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    padding-bottom: 4px;
+}
+
+/* ---- entry row: input + add button, fixed height, no growth bugs ---- */
+
+.entry {
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    border-bottom: var(--rule) solid var(--line);
+}
+
+#todo-input {
+    height: var(--row-h);
+    padding: 0 20px;
+    background: var(--paper);
+    border: none;
+    border-right: var(--rule) solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    width: 100%;
+    min-width: 0;               /* prevents grid/flex blowout */
+}
+
+#todo-input::placeholder {
+    color: var(--ink-soft);
+}
+
+#todo-input:focus {
+    background: #fff;
+}
+
+#add-btn {
+    height: var(--row-h);
+    background: var(--ink);
+    color: var(--cream-text);
+    border: none;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+#add-btn:hover {
+    background: var(--red);
+    color: var(--cream-text);
+}
+
+#add-btn:active {
+    transform: translateY(1px);
+}
+
+/* ---- list ---- */
+
+#todo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#todo-list li {
+    display: grid;
+    grid-template-columns: 60px 1fr 90px;
+    align-items: center;
+    min-height: var(--row-h);
+    border-bottom: var(--rule-thin) solid var(--line);
+}
+
+#todo-list li:last-child {
+    border-bottom: none;
+}
+
+/* checkbox cell — script.js appends the checkbox as the li's first
+   direct child (no wrapper div), so it's centered as a grid item */
+
+#todo-list input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    justify-self: center;
+    flex: none;
+}
+
+#todo-list input[type="checkbox"]:checked::after {
+    content: '';
+    width: 12px;
+    height: 7px;
+    border-left: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* text cell */
+
+#todo-list span {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 0 14px 0 0;
+    overflow-wrap: anywhere;
+}
+
+#todo-list li:has(input[type="checkbox"]:checked) span {
+    color: var(--ink-soft);
+    text-decoration: line-through;
+}
+
+/* delete cell */
+
+#todo-list button {
+    justify-self: end;
+    background: none;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    padding: 8px 4px;
+    margin-right: 20px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+#todo-list button:hover {
+    color: var(--red);
+    border-color: var(--red);
+}
+
+/* ---- empty state ---- */
+
+#todo-list:empty::after {
+    content: 'No entries. Add your first task above.';
+    display: block;
+    grid-column: 1 / -1;
+    padding: 32px 24px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-style: normal;
+    color: var(--ink-soft);
+}
+
+/* ---- responsive ---- */
+
+@media (max-width: 480px) {
+    body { padding: 24px 12px; }
+    .masthead { padding: 20px 20px 18px; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .entry { grid-template-columns: 1fr 84px; }
+    #todo-list li { grid-template-columns: 48px 1fr 70px; }
+    #todo-list button { margin-right: 12px; }
+}
+
+/* ============================================================
+   LOAD SCREEN
+   Full-page overlay shown while the app boots, then faded out.
+   ============================================================ */
+
+#load-screen {
+    position: fixed;
+    inset: 12px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 6px dashed #261401;
+    background: #DCD0BA;           /* matches body background */
+    transition: opacity 0.4s ease;
+}
+
+#load-screen.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader {
+  width: fit-content;
+  font-size: 40px;
+  line-height: 1.5;
+  font-family: system-ui, sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #0000;
+  -webkit-text-stroke: 1px #000;
+  background:
+    radial-gradient(1.13em at 50% 1.6em,#000 99%,#0000 101%) calc(50% - 1.6em) 0/3.2em 100% text,
+    radial-gradient(1.13em at 50% -0.8em,#0000 99%,#000 101%) 50% .8em/3.2em 100% repeat-x  text;
+  animation: l9 2s linear infinite;
+}
+.loader:before {
+  content: "Loading";
+}
+@keyframes l9 {
+  to {background-position: calc(50% + 1.6em) 0,calc(50% + 3.2em) .8em}
+}
